@@ -574,7 +574,7 @@ public final class Image2MapScreen extends Screen {
     }
 
     @Override
-    protected void removed() {
+    public void removed() {
         ConfigManager.save();
         super.removed();
     }
@@ -583,7 +583,7 @@ public final class Image2MapScreen extends Screen {
 
     /** Draws the background panels. Called by Screen.render before the widgets. */
     @Override
-    protected void renderBackground(DrawContext context, int mouseX, int mouseY, float deltaTicks) {
+    public void renderBackground(DrawContext context, int mouseX, int mouseY, float deltaTicks) {
         context.fill(0, 0, width, height, C_BG);
         roundRect(context, 8, 8, SIDEBAR_W - 8, height - 16, 12, C_SIDEBAR);
         roundRect(context, SIDEBAR_W + 6, TOP_H, width - SIDEBAR_W - RIGHT_W - 14, height - TOP_H - BOTTOM_H + 4, 12, C_PANEL);
