@@ -5,7 +5,7 @@
   "name": "Image2Map",
   "description": "Premium client-side map editor: paste an image, convert it to Minecraft map colours, preview it, and apply a local override to a held map.",
   "authors": [
-    "Image2Map"
+    "Onxon"
   ],
   "license": "MIT",
   "environment": "client",
