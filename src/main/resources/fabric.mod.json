@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "image2map",
+  "version": "${version}",
+  "name": "Image2Map",
+  "description": "Premium client-side map editor: paste an image, convert it to Minecraft map colours, preview it, and apply a local override to a held map.",
+  "authors": [
+    "Image2Map"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.image2map.Image2MapClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
