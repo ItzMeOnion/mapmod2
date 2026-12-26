@@ -1,7 +1,7 @@
 plugins {
     // 1.21.11 is still obfuscated, so the remap variant of Loom is required.
     // Loom 1.14 is the version Fabric recommends for 1.21.11.
-    id 'net.fabricmc.fabric-loom-remap' version '1.14'
+    id 'net.fabricmc.fabric-loom-remap' version '1.14-SNAPSHOT'
     id 'maven-publish'
 }
 
