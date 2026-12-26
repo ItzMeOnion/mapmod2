@@ -3,10 +3,14 @@ package com.image2map.image;
 import com.image2map.image.ConversionSettings.PaletteMode;
 import net.minecraft.block.MapColor;
 
+import java.lang.reflect.Field;
+import java.lang.reflect.Modifier;
 import java.util.ArrayList;
 import java.util.EnumMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Quantises a 128x128 ARGB image to the exact colours a Minecraft map can display.
