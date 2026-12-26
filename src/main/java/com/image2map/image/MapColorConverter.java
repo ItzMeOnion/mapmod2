@@ -103,8 +103,9 @@ public final class MapColorConverter {
     private static Palette buildPalette(PaletteMode mode) {
         List<Byte> ids = new ArrayList<>();
         List<Integer> rgbs = new ArrayList<>();
-        for (MapColor color : MapColor.COLORS) {
-            if (color == null || color.id == 0) {
+        Set<Integer> seen = new HashSet<>();
+        for (MapColor color : allMapColors()) {
+            if (color == null || color.id == 0 || !seen.add(color.id)) {
                 continue;
             }
             for (MapColor.Brightness brightness : MapColor.Brightness.values()) {
@@ -122,6 +123,24 @@ public final class MapColorConverter {
             rgbArray[i] = rgbs.get(i);
         }
         return new Palette(idArray, rgbArray);
+    }
+
+    /**
+     * Collects every public static MapColor constant. Reading the constants through reflection
+     * avoids depending on the name of the private COLORS array, which differs between mappings.
+     */
+    private static List<MapColor> allMapColors() {
+        List<MapColor> colors = new ArrayList<>();
+        for (Field field : MapColor.class.getFields()) {
+            if (Modifier.isStatic(field.getModifiers()) && field.getType() == MapColor.class) {
+                try {
+                    colors.add((MapColor) field.get(null));
+                } catch (IllegalAccessException e) {
+                    // Not expected for public fields; skip the entry.
+                }
+            }
+        }
+        return colors;
     }
 
     /** Redmean colour distance, a perceptually better match than plain RGB distance. */
